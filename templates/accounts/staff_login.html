@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Institutional login – bondU Academy{% endblock %}
+{% block view %}ilogin{% endblock %}
+{% block content %}
+<h1>Institutional login</h1>
+<div class="card f">
+  {% if error %}<p class="tag" style="background:#fdd;color:#a00">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+</div>
+{% endblock %}

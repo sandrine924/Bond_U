@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Profile – bondU Academy{% endblock %}
+{% block view %}me{% endblock %}
+{% block content %}
+<h1>Profile</h1>
+<div class="card">
+  <p><strong>Username:</strong> {{ user.username }}</p>
+  <p><strong>Couple name(s):</strong> {{ profile.display_name }}</p>
+  <form method="post" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+    <button class="btn alt" type="submit">Sign out</button>
+  </form>
+</div>
+{% endblock %}

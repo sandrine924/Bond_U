@@ -1,0 +1,14 @@
+{% if user.is_authenticated %}
+  {% if user.profile.is_staff_role %}
+    <form method="post" action="{% url 'accounts:logout' %}" style="display:inline">
+      {% csrf_token %}
+      <button class="btn alt" type="submit" style="padding:4px 12px;font-size:13px">Sign out</button>
+    </form>
+  {% else %}
+    <a href="{% url 'accounts:profile' %}"
+       style="color:#fff;text-decoration:none;display:flex;gap:8px;align-items:center">
+      <span class="av">{{ user.profile.display_name|slice:":1"|upper }}</span>
+      {{ user.profile.display_name }}
+    </a>
+  {% endif %}
+{% endif %}

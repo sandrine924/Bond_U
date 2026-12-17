@@ -1,0 +1,25 @@
+[
+  {"model": "pages.referralservice", "pk": 1,  "fields": {"name": "Abunzi committee", "description": "Community mediators who help families settle disputes early", "district": "Gasabo", "location": "Sector office, Gasabo District", "order": 1}},
+  {"model": "pages.referralservice", "pk": 2,  "fields": {"name": "Abunzi committee", "description": "Community mediators who help families settle disputes early", "district": "Nyarugenge", "location": "Sector office, Nyarugenge District", "order": 2}},
+  {"model": "pages.referralservice", "pk": 3,  "fields": {"name": "Abunzi committee", "description": "Community mediators who help families settle disputes early", "district": "Kicukiro", "location": "Sector office, Kicukiro District", "order": 3}},
+  {"model": "pages.referralservice", "pk": 4,  "fields": {"name": "Abunzi committee", "description": "Community mediators who help families settle disputes early", "district": "Huye", "location": "Sector office, Huye District", "order": 4}},
+  {"model": "pages.referralservice", "pk": 5,  "fields": {"name": "Abunzi committee", "description": "Community mediators who help families settle disputes early", "district": "Muhanga", "location": "Sector office, Muhanga District", "order": 5}},
+
+  {"model": "pages.referralservice", "pk": 6,  "fields": {"name": "Legal aid (Access to Justice Bureau)", "description": "Free legal guidance for families", "district": "Gasabo", "location": "District office, Gasabo", "order": 6}},
+  {"model": "pages.referralservice", "pk": 7,  "fields": {"name": "Legal aid (Access to Justice Bureau)", "description": "Free legal guidance for families", "district": "Nyarugenge", "location": "District office, Nyarugenge", "order": 7}},
+  {"model": "pages.referralservice", "pk": 8,  "fields": {"name": "Legal aid (Access to Justice Bureau)", "description": "Free legal guidance for families", "district": "Kicukiro", "location": "District office, Kicukiro", "order": 8}},
+  {"model": "pages.referralservice", "pk": 9,  "fields": {"name": "Legal aid (Access to Justice Bureau)", "description": "Free legal guidance for families", "district": "Huye", "location": "District office, Huye", "order": 9}},
+  {"model": "pages.referralservice", "pk": 10, "fields": {"name": "Legal aid (Access to Justice Bureau)", "description": "Free legal guidance for families", "district": "Muhanga", "location": "District office, Muhanga", "order": 10}},
+
+  {"model": "pages.referralservice", "pk": 11, "fields": {"name": "Family counsellor", "description": "Ask your sector office, church or health centre", "district": "Gasabo", "location": "Sector office, Gasabo", "order": 11}},
+  {"model": "pages.referralservice", "pk": 12, "fields": {"name": "Family counsellor", "description": "Ask your sector office, church or health centre", "district": "Nyarugenge", "location": "Sector office, Nyarugenge", "order": 12}},
+  {"model": "pages.referralservice", "pk": 13, "fields": {"name": "Family counsellor", "description": "Ask your sector office, church or health centre", "district": "Kicukiro", "location": "Sector office, Kicukiro", "order": 13}},
+  {"model": "pages.referralservice", "pk": 14, "fields": {"name": "Family counsellor", "description": "Ask your sector office, church or health centre", "district": "Huye", "location": "Sector office, Huye", "order": 14}},
+  {"model": "pages.referralservice", "pk": 15, "fields": {"name": "Family counsellor", "description": "Ask your sector office, church or health centre", "district": "Muhanga", "location": "Sector office, Muhanga", "order": 15}},
+
+  {"model": "pages.referralservice", "pk": 16, "fields": {"name": "Civil registrar", "description": "Marriage registration and certificates", "district": "Gasabo", "location": "Sector office, Gasabo", "order": 16}},
+  {"model": "pages.referralservice", "pk": 17, "fields": {"name": "Civil registrar", "description": "Marriage registration and certificates", "district": "Nyarugenge", "location": "Sector office, Nyarugenge", "order": 17}},
+  {"model": "pages.referralservice", "pk": 18, "fields": {"name": "Civil registrar", "description": "Marriage registration and certificates", "district": "Kicukiro", "location": "Sector office, Kicukiro", "order": 18}},
+  {"model": "pages.referralservice", "pk": 19, "fields": {"name": "Civil registrar", "description": "Marriage registration and certificates", "district": "Huye", "location": "Sector office, Huye", "order": 19}},
+  {"model": "pages.referralservice", "pk": 20, "fields": {"name": "Civil registrar", "description": "Marriage registration and certificates", "district": "Muhanga", "location": "Sector office, Muhanga", "order": 20}}
+]

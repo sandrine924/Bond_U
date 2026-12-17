@@ -1,0 +1,22 @@
+[
+  {"model": "pages.statistic", "pk": 1,  "fields": {"key": "marriages_2025",      "value": 50236, "suffix": "",  "label": "marriages registered in 2025", "order": 1}},
+  {"model": "pages.statistic", "pk": 2,  "fields": {"key": "divorces_2025",       "value": 4479,  "suffix": "",  "label": "divorces registered in 2025", "order": 2}},
+  {"model": "pages.statistic", "pk": 3,  "fields": {"key": "divorces_granted",    "value": 2629,  "suffix": "",  "label": "divorces granted by courts", "order": 3}},
+  {"model": "pages.statistic", "pk": 4,  "fields": {"key": "community_share",     "value": 97,    "suffix": "%", "label": "chose community of property", "order": 4}},
+  {"model": "pages.statistic", "pk": 5,  "fields": {"key": "peak_duration_label","value": 0,     "suffix": "",  "label": "5–9 yrs", "order": 5}},
+  {"model": "pages.statistic", "pk": 6,  "fields": {"key": "peak_duration_count","value": 1076,  "suffix": "",  "label": "divorces in the peak 5–9 year band", "order": 6}},
+
+  {"model": "pages.distribution", "pk": 1, "fields": {"kind": "province", "label": "Kigali City", "value": 1820, "order": 1}},
+  {"model": "pages.distribution", "pk": 2, "fields": {"kind": "province", "label": "Southern",    "value": 980,  "order": 2}},
+  {"model": "pages.distribution", "pk": 3, "fields": {"kind": "province", "label": "Eastern",     "value": 820,  "order": 3}},
+  {"model": "pages.distribution", "pk": 4, "fields": {"kind": "province", "label": "Northern",    "value": 520,  "order": 4}},
+  {"model": "pages.distribution", "pk": 5, "fields": {"kind": "province", "label": "Western",     "value": 339,  "order": 5}},
+
+  {"model": "pages.distribution", "pk": 6,  "fields": {"kind": "duration", "label": "0-4 yrs",  "value": 768,  "order": 1}},
+  {"model": "pages.distribution", "pk": 7,  "fields": {"kind": "duration", "label": "5-9 yrs",  "value": 1076, "order": 2}},
+  {"model": "pages.distribution", "pk": 8,  "fields": {"kind": "duration", "label": "10-14 yrs","value": 928,  "order": 3}},
+  {"model": "pages.distribution", "pk": 9,  "fields": {"kind": "duration", "label": "15-19 yrs","value": 813,  "order": 4}},
+  {"model": "pages.distribution", "pk": 10, "fields": {"kind": "duration", "label": "20-24 yrs","value": 458,  "order": 5}},
+  {"model": "pages.distribution", "pk": 11, "fields": {"kind": "duration", "label": "25-29 yrs","value": 183,  "order": 6}},
+  {"model": "pages.distribution", "pk": 12, "fields": {"kind": "duration", "label": "30+ yrs",  "value": 253,  "order": 7}}
+]

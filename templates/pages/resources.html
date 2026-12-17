@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Resources – bondU Academy{% endblock %}
+{% block view %}resources{% endblock %}
+{% block content %}
+<h1>Resources</h1>
+
+<h2>FAQs</h2>
+{% for q, a in faqs %}
+  <details>
+    <summary>{{ q }}</summary>
+    <p>{{ a }}</p>
+  </details>
+{% endfor %}
+
+<h2>Glossary</h2>
+<div class="grid">
+  {% for term, definition in glossary %}
+    <div class="card">
+      <h3>{{ term }}</h3>
+      <p>{{ definition }}</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

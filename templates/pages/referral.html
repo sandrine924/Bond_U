@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Referral – bondU Academy{% endblock %}
+{% block view %}referral{% endblock %}
+{% block content %}
+<h1>Referral – get help early</h1>
+<p>Choose your district:</p>
+<p>
+  {% for d in districts %}
+    <a class="btn chip {% if d != district %}alt{% endif %}"
+       href="{% url 'pages:referral' %}?d={{ d|urlencode }}">{{ d }}</a>
+  {% endfor %}
+</p>
+
+{% if services %}
+  <div class="grid">
+    {% for s in services %}
+      <div class="card">
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.description }}</p>
+        <p><small>{{ s.location }}</small></p>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No services listed for this district yet.</p>
+{% endif %}
+
+<p><span class="tag">Demo directory – confirm contacts locally</span></p>
+{% endblock %}

@@ -2,6 +2,36 @@
 {% block title %}Home – bondU Academy{% endblock %}
 {% block view %}home{% endblock %}
 {% block content %}
-<h1>Welcome to bondU Academy</h1>
-<p>Step 1 shell — content arrives in later steps.</p>
+<div class="hero">
+  <div>
+    <h1>Your marriage deserves more than luck.</h1>
+    <p>bondU teaches Rwandan couples their rights, responsibilities and choices under
+       family law – in Kinyarwanda, before problems start. Learn on web, mobile or at
+       your local kiosk.</p>
+    <a class="btn" href="{% url 'accounts:login' %}">Start learning free</a>
+    <a class="btn alt" href="{% url 'assistant:chat' %}">Ask bondU a question</a>
+  </div>
+</div>
+
+<div class="grid">
+  {% for s in stats %}
+    <div class="card">
+      <div class="stat">{{ s.display }}</div>
+      {{ s.label }}
+    </div>
+  {% endfor %}
+</div>
+
+<h2>Popular courses</h2>
+<div class="grid">
+  {% for c in courses %}
+    <div class="card">
+      <div class="ico">{{ c.icon }}</div>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.description }}</p>
+      <p><a class="btn" href="{% url 'learning:course' c.slug %}">Open course</a></p>
+    </div>
+  {% endfor %}
+</div>
+<p><span class="tag">Source: NISR Marriage and Divorce Factsheet 2025</span></p>
 {% endblock %}

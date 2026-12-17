@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Contact – bondU Academy{% endblock %}
+{% block view %}contact{% endblock %}
+{% block content %}
+<h1>Contact / Partner with us</h1>
+<div class="card f">
+  <form method="post" action="{% url 'pages:contact' %}">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Your name" required>
+    <input type="text" name="contact" placeholder="Email or phone" required>
+    <textarea name="message" placeholder="How can we help or partner?" required></textarea>
+    <button class="btn" type="submit">Send message</button>
+  </form>
+  <p><span class="tag">Demo form — messages are not stored yet.</span></p>
+</div>
+{% endblock %}

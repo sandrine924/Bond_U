@@ -1,8 +1,21 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, get_object_or_404, redirect
+from django.urls import reverse
 from django.views.decorators.http import require_POST
-from .models import Course, Enrollment
+from .models import Course, Enrollment, Certificate
 from . import services
+
+
+def _sidebar(course, enrollment, active):
+    """Common sidebar context for course/lesson/exam views."""
+    return {
+        "course": course,
+        "enrollment": enrollment,
+        "done_ids": services.done_module_ids(enrollment),
+        "passed": services.passed(enrollment),
+        "exam_url": reverse("learning:exam", args=[course.slug]),
+        "active": active,
+    }
 
 
 def catalog(request):
@@ -13,10 +26,7 @@ def catalog(request):
 
 @login_required
 def dashboard(request):
-    enrollments = (
-        Enrollment.objects.filter(user=request.user)
-        .select_related("course")
-    )
+    enrollments = Enrollment.objects.filter(user=request.user).select_related("course")
     rows = []
     for e in enrollments:
         rows.append({
@@ -37,14 +47,12 @@ def dashboard(request):
 def course_overview(request, slug):
     course = get_object_or_404(Course, slug=slug, published=True)
     enrollment, _ = Enrollment.objects.get_or_create(user=request.user, course=course)
-    return render(request, "learning/course.html", {
-        "course": course,
-        "enrollment": enrollment,
+    ctx = _sidebar(course, enrollment, active="overview")
+    ctx.update({
         "progress": services.progress_pct(enrollment),
-        "done_ids": services.done_module_ids(enrollment),
-        "passed": services.passed(enrollment),
         "total_modules": course.modules.count(),
     })
+    return render(request, "learning/course.html", ctx)
 
 
 @login_required
@@ -53,16 +61,14 @@ def lesson(request, slug, order):
     enrollment, _ = Enrollment.objects.get_or_create(user=request.user, course=course)
     module = get_object_or_404(course.modules, order=order)
     total = course.modules.count()
-    return render(request, "learning/lesson.html", {
-        "course": course,
-        "enrollment": enrollment,
+    ctx = _sidebar(course, enrollment, active=module.pk)
+    ctx.update({
         "module": module,
         "done": enrollment.module_progress.filter(module=module).exists(),
-        "done_ids": services.done_module_ids(enrollment),
         "next_order": order + 1 if order + 1 < total else None,
         "total_modules": total,
-        "passed": services.passed(enrollment),
     })
+    return render(request, "learning/lesson.html", ctx)
 
 
 @login_required
@@ -73,3 +79,69 @@ def mark_done(request, slug, order):
     module = get_object_or_404(course.modules, order=order)
     services.mark_module_done(enrollment, module)
     return redirect("learning:lesson", slug=slug, order=order)
+
+
+@login_required
+def exam(request, slug):
+    course = get_object_or_404(Course, slug=slug, published=True)
+    enrollment, _ = Enrollment.objects.get_or_create(user=request.user, course=course)
+    unlocked = services.exam_unlocked(enrollment)
+
+    score = passed_bool = feedback = None
+    if request.method == "POST" and unlocked:
+        score, passed_bool, feedback = services.submit_exam(enrollment, request.POST)
+
+    ctx = _sidebar(course, enrollment, active="exam")
+    ctx.update({
+        "unlocked": unlocked,
+        "questions": course.questions.prefetch_related("choices"),
+        "score": score,
+        "just_passed": passed_bool,
+        "feedback": feedback,
+        "best": services.best_score(enrollment),
+        "pass_mark": services.PASS_MARK,
+    })
+    return render(request, "learning/exam.html", ctx)
+
+
+@login_required
+def grades(request):
+    enrollments = Enrollment.objects.filter(user=request.user).select_related("course")
+    rows = []
+    for e in enrollments:
+        rows.append({
+            "course": e.course,
+            "modules_done": e.module_progress.count(),
+            "modules_total": e.course.modules.count(),
+            "best": services.best_score(e),
+            "passed": services.passed(e),
+            "attempts": e.attempts.count(),
+        })
+    return render(request, "learning/grades.html", {"rows": rows})
+
+
+@login_required
+def awards(request):
+    certs = (
+        Certificate.objects.filter(enrollment__user=request.user)
+        .select_related("enrollment__course")
+    )
+    return render(request, "learning/awards.html", {"certs": certs})
+
+
+@login_required
+def certificate(request, public_id):
+    cert = get_object_or_404(
+        Certificate, public_id=public_id, enrollment__user=request.user
+    )
+    return render(request, "learning/certificate.html", {"cert": cert})
+
+
+def verify_certificate(request, public_id):
+    """Public — no login. Shows minimal verifiable fields."""
+    cert = (
+        Certificate.objects.filter(public_id=public_id)
+        .select_related("enrollment__course", "enrollment__user__profile")
+        .first()
+    )
+    return render(request, "learning/verify.html", {"cert": cert})

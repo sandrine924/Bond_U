@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Final exam – {{ course.title }}{% endblock %}
+{% block view %}exam{% endblock %}
+{% block content %}
+<div class="cl">
+  <div class="side">
+    <a href="{% url 'learning:course' course.slug %}">Overview</a>
+    {% for m in course.modules.all %}
+      <a href="{% url 'learning:lesson' course.slug m.order %}"
+         class="{% if m.pk in done_ids %}dn{% endif %}">
+        {{ m.order|add:1 }}. {{ m.title }}
+      </a>
+    {% endfor %}
+    <a href="{% url 'learning:exam' course.slug %}" class="on">Final exam</a>
+  </div>
+  <div>
+    <h1>Final exam – {{ course.title }}</h1>
+
+    {% if not unlocked %}
+      <div class="card">
+        <h2>Final exam locked</h2>
+        <p>Complete all {{ total_modules }} modules of “{{ course.title }}” first.</p>
+        <a class="btn" href="{% url 'learning:course' course.slug %}">Back to course</a>
+      </div>
+
+    {% elif score is not None %}
+      <div class="card">
+        <h2>Score: {{ score }}% –
+          {% if just_passed %}Passed 🎉{% else %}Not yet – review and retry{% endif %}
+        </h2>
+        {% if best is not None %}<p>Best score so far: {{ best }}% · pass mark {{ pass_mark }}%</p>{% endif %}
+        {% if just_passed and enrollment.certificate %}
+          <a class="btn" href="{% url 'learning:certificate' enrollment.certificate.public_id %}">View certificate</a>
+        {% else %}
+          <a class="btn alt" href="{% url 'learning:exam' course.slug %}">Try again</a>
+        {% endif %}
+      </div>
+
+      {% for f in feedback %}
+        <div class="q {% if f.ok %}good{% else %}bad{% endif %}">
+          <b>{{ forloop.counter }}. {{ f.question.text }}</b>
+          <p>
+            Your answer:
+            {% if f.chosen %}{{ f.chosen.text }}{% else %}<em>no answer</em>{% endif %}
+            {% if not f.ok %}<br>Correct: <strong>{{ f.correct.text }}</strong>{% endif %}
+          </p>
+        </div>
+      {% endfor %}
+
+    {% else %}
+      {% if best is not None %}
+        <p class="tag">Best so far: {{ best }}% · pass mark {{ pass_mark }}%</p>
+      {% endif %}
+      <form method="post" action="{% url 'learning:exam' course.slug %}">
+        {% csrf_token %}
+        {% for q in questions %}
+          <div class="q">
+            <b>{{ forloop.counter }}. {{ q.text }}</b>
+            {% for ch in q.choices.all %}
+              <label><input type="radio" name="q{{ q.pk }}" value="{{ ch.pk }}"> {{ ch.text }}</label>
+            {% endfor %}
+          </div>
+        {% endfor %}
+        <button class="btn" type="submit">Submit exam</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

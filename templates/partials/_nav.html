@@ -3,6 +3,8 @@
 {% elif user.is_authenticated %}
   <a href="{% url 'learning:dashboard' %}">Dashboard</a>
   <a href="{% url 'learning:catalog' %}">Courses</a>
+  <a href="{% url 'learning:grades' %}">Grades</a>
+  <a href="{% url 'learning:awards' %}">Certificates</a>
   <a href="{% url 'accounts:profile' %}">Profile</a>
 {% else %}
   <a href="{% url 'pages:home' %}">Home</a>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Verify certificate – bondU Academy{% endblock %}
+{% block view %}verify{% endblock %}
+{% block content %}
+<h1>Certificate verification</h1>
+{% if cert %}
+  <div class="card">
+    <p><span class="tag ok">Valid</span></p>
+    <p><strong>Holder:</strong> {{ cert.enrollment.user.profile.display_name }}</p>
+    <p><strong>Course:</strong> {{ cert.enrollment.course.title }}</p>
+    <p><strong>Final score:</strong> {{ cert.final_score }}%</p>
+    <p><strong>Issued:</strong> {{ cert.issued_at|date:"Y-m-d" }}</p>
+    <p><strong>Certificate ID:</strong> {{ cert.public_id }}</p>
+  </div>
+{% else %}
+  <div class="card">
+    <p><span class="tag">Not found</span></p>
+    <p>No certificate matches that ID.</p>
+  </div>
+{% endif %}
+{% endblock %}

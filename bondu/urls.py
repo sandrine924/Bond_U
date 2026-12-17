@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from learning import views as learning_views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("verify/<uuid:public_id>/", learning_views.verify_certificate, name="verify_certificate"),
     path("", include(("pages.urls", "pages"), "pages")),
     path("accounts/", include(("accounts.urls", "accounts"), "accounts")),
     path("learn/", include(("learning.urls", "learning"), "learning")),

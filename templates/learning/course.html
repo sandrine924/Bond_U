@@ -11,7 +11,7 @@
         {{ m.order|add:1 }}. {{ m.title }}
       </a>
     {% endfor %}
-    <a href="#" class="{% if passed %}dn{% endif %}">Final exam (Step 5)</a>
+    <a href="{{ exam_url }}" class="{% if passed %}dn{% endif %}">Final exam</a>
   </div>
   <div>
     <h1>{{ course.title }}</h1>
@@ -25,6 +25,9 @@
       <a class="btn" href="{% url 'learning:lesson' course.slug 0 %}">
         {% if progress %}Continue{% else %}Start course{% endif %}
       </a>
+      {% if done_ids|length == total_modules %}
+        <p><a class="btn alt" href="{{ exam_url }}">{% if passed %}Retake exam{% else %}Take the final exam{% endif %}</a></p>
+      {% endif %}
     </p>
   </div>
 </div>

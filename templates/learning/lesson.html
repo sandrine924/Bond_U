@@ -11,7 +11,7 @@
         {{ m.order|add:1 }}. {{ m.title }}
       </a>
     {% endfor %}
-    <a href="#">Final exam (Step 5)</a>
+    <a href="{{ exam_url }}" class="{% if passed %}dn{% endif %}">Final exam</a>
   </div>
   <div>
     <div class="crumb">{{ course.title }} › Module {{ module.order|add:1 }}</div>
@@ -33,7 +33,7 @@
       {% if next_order is not None %}
         <a class="btn alt" href="{% url 'learning:lesson' course.slug next_order %}">Next ›</a>
       {% else %}
-        <span class="tag">Final exam unlocks in Step 5</span>
+        <a class="btn alt" href="{{ exam_url }}">Final exam ›</a>
       {% endif %}
     </p>
   </div>

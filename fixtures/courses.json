@@ -1,0 +1,102 @@
+[
+  
+  {
+    "model": "learning.course",
+    "pk": 1,
+    "fields": {
+      "slug": "found",
+      "icon": "ring",
+      "title": "Marriage Foundations",
+      "description": "What marriage means in law, registration, and the duties spouses share.",
+      "published": true,
+      "order": 1,
+      "updated": "2026-09-14T12:00:00Z"
+    }
+  },
+  {
+    "model": "learning.course",
+    "pk": 2,
+    "fields": {
+      "slug": "regime",
+      "icon": "scale",
+      "title": "Matrimonial Regimes & Property",
+      "description": "Choose a regime deliberately and understand how property is shared, including Article 156.",
+      "published": true,
+      "order": 2,
+      "updated": "2026-09-14T12:00:00Z"
+    }
+  },
+  {
+    "model": "learning.course",
+    "pk": 3,
+    "fields": {
+      "slug": "conflict",
+      "icon": "heart",
+      "title": "Conflict Resolution & Divorce",
+      "description": "Talk early, use Abunzi and legal aid, and understand how divorce works.",
+      "published": true,
+      "order": 3,
+      "updated": "2026-09-14T12:00:00Z"
+    }
+  },
+
+  {"model": "learning.module", "pk": 1, "fields": {"course": 1, "order": 0, "title": "What marriage means in law", "body": "Marriage is a legally recognised union that creates rights and duties for both spouses. Registering it with the sector civil registrar gives it legal effect and protects both partners and their children."}},
+  {"model": "learning.module", "pk": 2, "fields": {"course": 1, "order": 1, "title": "Registration and consent", "body": "Both partners must freely consent. Registration produces the official record that courts and public institutions rely on, so keep your certificate safe."}},
+  {"model": "learning.module", "pk": 3, "fields": {"course": 1, "order": 2, "title": "Rights and duties of spouses", "body": "Spouses owe each other respect, support and care for their children. Decisions about the home and money are best taken jointly and openly."}},
+
+  {"model": "learning.module", "pk": 4, "fields": {"course": 2, "order": 0, "title": "Choosing a regime", "body": "Couples may choose between community of property, limited community and separation of property. In 2025 about 97% of registered marriages used community of property, often without a deliberate choice (NISR)."}},
+  {"model": "learning.module", "pk": 5, "fields": {"course": 2, "order": 1, "title": "Property during marriage", "body": "Under community of property, assets acquired during the marriage are generally shared. Talk openly about land, savings, loans and who manages them."}},
+  {"model": "learning.module", "pk": 6, "fields": {"course": 2, "order": 2, "title": "Separation and Article 156", "body": "As reported in the press, couples separating before completing five years of living together may not share property equally; courts can decide based on each party's contribution. Check the current text of the law with a legal professional."}},
+
+  {"model": "learning.module", "pk": 7, "fields": {"course": 3, "order": 0, "title": "Talking before it escalates", "body": "Most conflicts grow when they are ignored. Agree on regular calm conversations about money, family and expectations, and seek help early."}},
+  {"model": "learning.module", "pk": 8, "fields": {"course": 3, "order": 1, "title": "Abunzi mediation and legal aid", "body": "Abunzi are community mediators who help families settle disputes. Legal aid clinics and family counsellors can guide couples who need more support."}},
+  {"model": "learning.module", "pk": 9, "fields": {"course": 3, "order": 2, "title": "Divorce procedure basics", "body": "Divorce is decided by the courts, and the process affects property and children. The Supreme Court urges families to seek help early rather than late."}},
+
+  {"model": "learning.question", "pk": 1, "fields": {"course": 1, "order": 0, "text": "Why should a marriage be registered?"}},
+  {"model": "learning.question", "pk": 2, "fields": {"course": 1, "order": 1, "text": "Marriage requires…"}},
+  {"model": "learning.question", "pk": 3, "fields": {"course": 1, "order": 2, "text": "Who registers marriages?"}},
+
+  {"model": "learning.question", "pk": 4, "fields": {"course": 2, "order": 0, "text": "Which regime did most couples register in 2025?"}},
+  {"model": "learning.question", "pk": 5, "fields": {"course": 2, "order": 1, "text": "Under Article 156 (as reported), early separation property may be shared by…"}},
+  {"model": "learning.question", "pk": 6, "fields": {"course": 2, "order": 2, "text": "The best time to choose a regime is…"}},
+
+  {"model": "learning.question", "pk": 7, "fields": {"course": 3, "order": 0, "text": "Who are Abunzi?"}},
+  {"model": "learning.question", "pk": 8, "fields": {"course": 3, "order": 1, "text": "Divorce is decided by…"}},
+  {"model": "learning.question", "pk": 9, "fields": {"course": 3, "order": 2, "text": "When should a couple seek help?"}},
+
+  {"model": "learning.choice", "pk": 1,  "fields": {"question": 1, "order": 0, "text": "It is optional and has no effect", "is_correct": false}},
+  {"model": "learning.choice", "pk": 2,  "fields": {"question": 1, "order": 1, "text": "It gives the union legal effect and proof", "is_correct": true}},
+  {"model": "learning.choice", "pk": 3,  "fields": {"question": 1, "order": 2, "text": "It only matters for taxes", "is_correct": false}},
+
+  {"model": "learning.choice", "pk": 4,  "fields": {"question": 2, "order": 0, "text": "Free consent of both partners", "is_correct": true}},
+  {"model": "learning.choice", "pk": 5,  "fields": {"question": 2, "order": 1, "text": "Consent of one partner", "is_correct": false}},
+  {"model": "learning.choice", "pk": 6,  "fields": {"question": 2, "order": 2, "text": "No consent if families agree", "is_correct": false}},
+
+  {"model": "learning.choice", "pk": 7,  "fields": {"question": 3, "order": 0, "text": "The sector civil registrar", "is_correct": true}},
+  {"model": "learning.choice", "pk": 8,  "fields": {"question": 3, "order": 1, "text": "A bank", "is_correct": false}},
+  {"model": "learning.choice", "pk": 9,  "fields": {"question": 3, "order": 2, "text": "A health centre", "is_correct": false}},
+
+  {"model": "learning.choice", "pk": 10, "fields": {"question": 4, "order": 0, "text": "Separation of property", "is_correct": false}},
+  {"model": "learning.choice", "pk": 11, "fields": {"question": 4, "order": 1, "text": "Community of property", "is_correct": true}},
+  {"model": "learning.choice", "pk": 12, "fields": {"question": 4, "order": 2, "text": "Limited community", "is_correct": false}},
+
+  {"model": "learning.choice", "pk": 13, "fields": {"question": 5, "order": 0, "text": "Always 50/50", "is_correct": false}},
+  {"model": "learning.choice", "pk": 14, "fields": {"question": 5, "order": 1, "text": "Each party's contribution", "is_correct": true}},
+  {"model": "learning.choice", "pk": 15, "fields": {"question": 5, "order": 2, "text": "Husband only", "is_correct": false}},
+
+  {"model": "learning.choice", "pk": 16, "fields": {"question": 6, "order": 0, "text": "Before registration", "is_correct": true}},
+  {"model": "learning.choice", "pk": 17, "fields": {"question": 6, "order": 1, "text": "After a dispute", "is_correct": false}},
+  {"model": "learning.choice", "pk": 18, "fields": {"question": 6, "order": 2, "text": "Never", "is_correct": false}},
+
+  {"model": "learning.choice", "pk": 19, "fields": {"question": 7, "order": 0, "text": "Community mediators", "is_correct": true}},
+  {"model": "learning.choice", "pk": 20, "fields": {"question": 7, "order": 1, "text": "Tax officers", "is_correct": false}},
+  {"model": "learning.choice", "pk": 21, "fields": {"question": 7, "order": 2, "text": "Bank agents", "is_correct": false}},
+
+  {"model": "learning.choice", "pk": 22, "fields": {"question": 8, "order": 0, "text": "The courts", "is_correct": true}},
+  {"model": "learning.choice", "pk": 23, "fields": {"question": 8, "order": 1, "text": "The neighbours", "is_correct": false}},
+  {"model": "learning.choice", "pk": 24, "fields": {"question": 8, "order": 2, "text": "The sector bank", "is_correct": false}},
+
+  {"model": "learning.choice", "pk": 25, "fields": {"question": 9, "order": 0, "text": "Early", "is_correct": true}},
+  {"model": "learning.choice", "pk": 26, "fields": {"question": 9, "order": 1, "text": "Only after court", "is_correct": false}},
+  {"model": "learning.choice", "pk": 27, "fields": {"question": 9, "order": 2, "text": "Never", "is_correct": false}}
+]

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ module.title }} – {{ course.title }}{% endblock %}
+{% block view %}lesson{% endblock %}
+{% block content %}
+<div class="cl">
+  <div class="side">
+    <a href="{% url 'learning:course' course.slug %}">Overview</a>
+    {% for m in course.modules.all %}
+      <a href="{% url 'learning:lesson' course.slug m.order %}"
+         class="{% if m.pk == module.pk %}on{% endif %} {% if m.pk in done_ids %}dn{% endif %}">
+        {{ m.order|add:1 }}. {{ m.title }}
+      </a>
+    {% endfor %}
+    <a href="#">Final exam (Step 5)</a>
+  </div>
+  <div>
+    <div class="crumb">{{ course.title }} › Module {{ module.order|add:1 }}</div>
+    <h1>{{ module.title }}</h1>
+    <div class="card">
+      <p style="font-size:17px;color:var(--ink)">{{ module.body }}</p>
+    </div>
+    <p class="tag">Education only – not legal advice</p>
+    <p>
+      <form method="post" action="{% url 'learning:mark_done' course.slug module.order %}"
+            style="display:inline">
+        {% csrf_token %}
+        {% if done %}
+          <span class="tag ok">Completed</span>
+        {% else %}
+          <button class="btn" type="submit">Mark module complete</button>
+        {% endif %}
+      </form>
+      {% if next_order is not None %}
+        <a class="btn alt" href="{% url 'learning:lesson' course.slug next_order %}">Next ›</a>
+      {% else %}
+        <span class="tag">Final exam unlocks in Step 5</span>
+      {% endif %}
+    </p>
+  </div>
+</div>
+{% endblock %}

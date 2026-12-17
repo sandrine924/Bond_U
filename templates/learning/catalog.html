@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Courses – bondU Academy{% endblock %}
+{% block view %}catalog{% endblock %}
+{% block content %}
+<h1>Course catalog</h1>
+<div class="grid">
+  {% for c in courses %}
+    <div class="card">
+      <div class="ico">{{ c.icon }}</div>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.description }}</p>
+      <small>{{ c.modules.count }} modules · pass mark 70%</small>
+      <p>
+        {% if user.is_authenticated %}
+          <a class="btn" href="{% url 'learning:course' c.slug %}">Open course</a>
+        {% else %}
+          <a class="btn" href="{% url 'accounts:login' %}">Log in to start</a>
+        {% endif %}
+      </p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

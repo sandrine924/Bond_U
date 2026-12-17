@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }} – bondU Academy{% endblock %}
+{% block view %}course{% endblock %}
+{% block content %}
+<div class="cl">
+  <div class="side">
+    <a href="{% url 'learning:course' course.slug %}" class="on">Overview</a>
+    {% for m in course.modules.all %}
+      <a href="{% url 'learning:lesson' course.slug m.order %}"
+         class="{% if m.pk in done_ids %}dn{% endif %}">
+        {{ m.order|add:1 }}. {{ m.title }}
+      </a>
+    {% endfor %}
+    <a href="#" class="{% if passed %}dn{% endif %}">Final exam (Step 5)</a>
+  </div>
+  <div>
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.description }}</p>
+    <div class="pb"><i style="width:{{ progress }}%"></i></div>
+    <p>
+      {{ progress }}% complete ·
+      {{ total_modules }} modules + final exam (pass mark 70%)
+    </p>
+    <p>
+      <a class="btn" href="{% url 'learning:lesson' course.slug 0 %}">
+        {% if progress %}Continue{% else %}Start course{% endif %}
+      </a>
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+[
+  {
+    "model": "assistant.botrule",
+    "pk": 1,
+    "fields": {
+      "pattern": "regist|registration|register",
+      "answer": "Registering your marriage at the sector civil registrar gives it legal effect. See the course “Marriage Foundations” for registration, consent, and the duties spouses share.",
+      "citation": "Law No 27/2016, Art. 11–15 (registration of civil marriage)",
+      "order": 1,
+      "active": true
+    }
+  },
+  {
+    "model": "assistant.botrule",
+    "pk": 2,
+    "fields": {
+      "pattern": "regime|communit|separation of|property regime",
+      "answer": "You can choose community of property, limited community, or separation of property. About 97% of 2025 registrations used community of property — choose deliberately, before registration. See the course “Matrimonial Regimes & Property”.",
+      "citation": "Law No 27/2016, Art. 16–24 (matrimonial regimes)",
+      "order": 2,
+      "active": true
+    }
+  },
+  {
+    "model": "assistant.botrule",
+    "pk": 3,
+    "fields": {
+      "pattern": "156|five years|5 years|before five",
+      "answer": "As reported, couples separating before completing five years of living together may not share property equally; courts can decide based on each party’s contribution. Confirm the current text with a legal professional.",
+      "citation": "Law No 27/2016, Art. 156 (as reported in press, 2026)",
+      "order": 3,
+      "active": true
+    }
+  },
+  {
+    "model": "assistant.botrule",
+    "pk": 4,
+    "fields": {
+      "pattern": "abunzi|mediat|mediation",
+      "answer": "Abunzi are community mediators who help families settle disputes early. Contact the Abunzi committee at your sector office — or see the Referral page for your district.",
+      "citation": "Organic Law No 02/2010 on Abunzi mediation",
+      "order": 4,
+      "active": true
+    }
+  },
+  {
+    "model": "assistant.botrule",
+    "pk": 5,
+    "fields": {
+      "pattern": "divorce|court|separat",
+      "answer": "Divorce is decided by the courts. Seeking help early — through Abunzi mediation or legal aid — is strongly encouraged. See the course “Conflict Resolution & Divorce”.",
+      "citation": "Law No 27/2016, Art. 165 onwards (divorce)",
+      "order": 5,
+      "active": true
+    }
+  }
+]

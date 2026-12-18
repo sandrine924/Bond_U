@@ -1,8 +1,7 @@
 from django.urls import path
-from django.shortcuts import render
+from . import views
 
 app_name = "assistant"
-def _stub(request):
-    return render(request, "pages/home.html")   # temporary
-
-urlpatterns = [path("", _stub, name="chat")]
+urlpatterns = [
+    path("", views.chat, name="chat"),
+]

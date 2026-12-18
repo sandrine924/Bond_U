@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Ask bondU – bondU Academy{% endblock %}
+{% block view %}chat{% endblock %}
+{% block content %}
+<h1>Ask bondU</h1>
+
+<div class="chat card">
+  <div id="log">
+    {% for m in messages %}
+      <div class="msg {{ m.role }}">
+        {{ m.text }}
+        {% if m.citation %}
+          <div style="margin-top:6px">
+            <span class="tag">{{ m.citation }}</span>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <form method="post" action="{% url 'assistant:chat' %}" style="display:flex;gap:8px;align-items:center;margin-top:10px">
+    {% csrf_token %}
+    <input type="text" name="q" id="qi" placeholder="Type your question…" autocomplete="off" required style="flex:1;max-width:none">
+    <button class="btn" type="submit">Send</button>
+  </form>
+
+  <p style="margin-top:10px"><span class="tag">{{ disclaimer }}</span></p>
+</div>
+{% endblock %}

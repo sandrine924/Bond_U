@@ -1,5 +1,7 @@
 {% if user.is_authenticated and user.profile.is_staff_role %}
   <a href="{% url 'institution:analytics' %}">Analytics</a>
+  <a href="{% url 'institution:cms' %}">Content</a>
+  <a href="{% url 'institution:users' %}">Users &amp; cases</a>
 {% elif user.is_authenticated %}
   <a href="{% url 'learning:dashboard' %}">Dashboard</a>
   <a href="{% url 'learning:catalog' %}">Courses</a>

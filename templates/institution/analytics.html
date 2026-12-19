@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Analytics dashboard – bondU Academy{% endblock %}
+{% block view %}analytics{% endblock %}
+{% block content %}
+<h1>Analytics dashboard</h1>
+
+<div class="grid">
+  <div class="card"><div class="stat">{{ total_learners }}</div>registered learners</div>
+  <div class="card"><div class="stat">{{ total_enrollments }}</div>course enrollments</div>
+  <div class="card"><div class="stat">{{ total_attempts }}</div>exam attempts</div>
+  <div class="card"><div class="stat">{{ total_passed }}</div>learners who passed</div>
+  <div class="card"><div class="stat">{{ total_certificates }}</div>certificates issued</div>
+</div>
+
+<h2>Divorces by province (NISR 2025)</h2>
+<div class="card">
+  {% for b in provinces %}
+    <div class="br">
+      <span>{{ b.label }}</span>
+      <b><i style="width:{{ b.pct }}%"></i></b>
+      <em>{{ b.value }}</em>
+    </div>
+  {% empty %}
+    <p>No province data loaded.</p>
+  {% endfor %}
+</div>
+
+<h2>Divorces by marriage duration (NISR 2025)</h2>
+<div class="card">
+  {% for b in durations %}
+    <div class="br">
+      <span>{{ b.label }}</span>
+      <b><i style="width:{{ b.pct }}%"></i></b>
+      <em>{{ b.value }}</em>
+    </div>
+  {% empty %}
+    <p>No duration data loaded.</p>
+  {% endfor %}
+</div>
+
+<h2>Course-level breakdown</h2>
+<table>
+  <tr>
+    <th>Course</th>
+    <th>Published</th>
+    <th>Enrollments</th>
+    <th>Learners who passed</th>
+  </tr>
+  {% for r in course_rows %}
+    <tr>
+      <td>{{ r.course.title }}</td>
+      <td>{% if r.course.published %}<span class="tag ok">Yes</span>{% else %}<span class="tag">No</span>{% endif %}</td>
+      <td>{{ r.enrollments }}</td>
+      <td>{{ r.passed_users }}</td>
+    </tr>
+  {% endfor %}
+</table>
+
+<p><span class="tag">Source: NISR Marriage and Divorce Factsheet 2025 · live learner counts from this instance</span></p>
+{% endblock %}

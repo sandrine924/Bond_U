@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Users and cases – bondU Academy{% endblock %}
+{% block view %}users{% endblock %}
+{% block content %}
+<h1>Users and case management</h1>
+
+<table>
+  <tr>
+    <th>Learner</th>
+    <th>District</th>
+    <th>Modules</th>
+    <th>Best exam</th>
+    <th>Certificates</th>
+    <th>Signals</th>
+    <th></th>
+  </tr>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r.user.username }}<br><small>{{ r.profile.display_name }}</small></td>
+      <td>{{ r.profile.district|default:"–" }}</td>
+      <td>{{ r.modules_done }}/{{ r.modules_total }}</td>
+      <td>{% if r.best is not None %}{{ r.best }}%{% else %}–{% endif %}</td>
+      <td>{{ r.certificates }}</td>
+      <td>
+        {% for s in r.signals %}<span class="tag">{{ s }}</span> {% endfor %}
+      </td>
+      <td>
+        <form method="post" action="{% url 'institution:flag_toggle' r.user.pk %}" style="display:inline">
+          {% csrf_token %}
+          <button class="btn {% if not r.referred %}alt{% endif %}" type="submit">
+            {% if r.referred %}Referred ✓{% else %}Refer{% endif %}
+          </button>
+        </form>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">No learners registered yet.</td></tr>
+  {% endfor %}
+</table>
+
+<p><span class="tag">Signals are deterministic, derived from existing records — no AI model involved.</span></p>
+{% endblock %}

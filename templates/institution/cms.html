@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Content management – bondU Academy{% endblock %}
+{% block view %}cms{% endblock %}
+{% block content %}
+<h1>Content management</h1>
+<table>
+  <tr>
+    <th>Course</th>
+    <th>Slug</th>
+    <th>Modules</th>
+    <th>Status</th>
+    <th></th>
+  </tr>
+  {% for c in courses %}
+    <tr>
+      <td>{{ c.title }}</td>
+      <td><code>{{ c.slug }}</code></td>
+      <td>{{ c.modules.count }}</td>
+      <td>
+        {% if c.published %}<span class="tag ok">Published</span>
+        {% else %}<span class="tag">Draft</span>{% endif %}
+      </td>
+      <td>
+        <form method="post" action="{% url 'institution:cms_toggle' c.slug %}" style="display:inline">
+          {% csrf_token %}
+          <button class="btn {% if c.published %}alt{% endif %}" type="submit">
+            {% if c.published %}Unpublish{% else %}Publish{% endif %}
+          </button>
+        </form>
+        <a class="btn alt" href="{% url 'learning:course' c.slug %}">Preview</a>
+      </td>
+    </tr>
+  {% endfor %}
+</table>
+<p><span class="tag">Editing course content and modules is done in Django admin → Learning.</span></p>
+{% endblock %}

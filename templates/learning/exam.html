@@ -51,7 +51,8 @@
       {% if best is not None %}
         <p class="tag">Best so far: {{ best }}% · pass mark {{ pass_mark }}%</p>
       {% endif %}
-      <form method="post" action="{% url 'learning:exam' course.slug %}">
+      <form method="post" action="{% url 'learning:exam' course.slug %}"
+        data-offline="exam_attempt" data-course="{{ course.slug }}">
         {% csrf_token %}
         {% for q in questions %}
           <div class="q">

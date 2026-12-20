@@ -23,10 +23,15 @@
 </div></header>
 <div id="syncbar" class="syncbar" hidden></div>
 <main id="app">{% block content %}{% endblock %}</main>
+<!--<footer>
+  bondU Academy – legal education, not legal advice. Content to be validated by
+  MINIJUST / Rwanda Bar Association. <span id="cachever"></span>
+</footer> -->
+{% block scripts %}
 <footer>
   bondU Academy – legal education, not legal advice. Content to be validated by
   MINIJUST / Rwanda Bar Association. <span id="cachever"></span>
 </footer>
-{% block scripts %}{% endblock %}
+{% endblock %}
 </body>
 </html>

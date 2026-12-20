@@ -22,7 +22,8 @@
     <p class="tag">Education only – not legal advice</p>
     <p>
       <form method="post" action="{% url 'learning:mark_done' course.slug module.order %}"
-            style="display:inline">
+        data-offline="module_done" data-course="{{ course.slug }}" data-order="{{ module.order }}"
+        style="display:inline">
         {% csrf_token %}
         {% if done %}
           <span class="tag ok">Completed</span>

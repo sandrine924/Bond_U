@@ -4,19 +4,19 @@
    ============================================================ */
 
 :root{
-  /* brand */
-  --wine:#7A1F3D;
-  --plum:#4A1530;
-  --rose:#C92A5E;          /* slightly deeper for AA contrast on white */
-  --rose-hi:#DB3D72;       /* hover */
-  --blush:#FDE8EE;
-  --cream:#FFF8F5;
-  --gold:#C9A24B;
+    /* brand */
+  --wine:#0F5C63;          /* deep teal (header, headings, primary borders) */
+  --plum:#08383D;          /* dark pine-slate (header gradient start) */
+  --rose:#148A8E;          /* vibrant teal (primary buttons, accents) */
+  --rose-hi:#19A2A7;       /* button hover */
+  --blush:#E6F5F4;         /* pale aqua tint (tags, sidebars, bars) */
+  --cream:#F6FAF9;         /* soft warm-mint page background */
+  --gold:#C99A2E;          /* warm gold (avatar, certificate, gradients) */
 
   /* text */
-  --ink:#331722;
-  --mut:#6F5763;
-
+  --ink:#14292C;           /* deep slate-green body text */
+  --mut:#587074;           /* muted slate secondary text */
+  
   /* status */
   --ok:#2F8F5B;
   --ok-bg:#DFF3E7;

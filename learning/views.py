@@ -4,6 +4,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 from .models import Course, Enrollment, Certificate
 from . import services
+from .qr import verify_qr_data_uri
 
 
 def _sidebar(course, enrollment, active):
@@ -134,8 +135,12 @@ def certificate(request, public_id):
     cert = get_object_or_404(
         Certificate, public_id=public_id, enrollment__user=request.user
     )
-    return render(request, "learning/certificate.html", {"cert": cert})
-
+    qr_uri, verify_url = verify_qr_data_uri(request, cert.public_id)
+    return render(request, "learning/certificate.html", {
+        "cert": cert,
+        "qr_uri": qr_uri,
+        "verify_url": verify_url,
+    })
 
 def verify_certificate(request, public_id):
     """Public — no login. Shows minimal verifiable fields."""

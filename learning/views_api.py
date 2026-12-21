@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+from .qr import verify_qr_data_uri
 
 from .models import Course, Enrollment, ModuleProgress, ExamAttempt
 from . import services
@@ -115,3 +116,15 @@ def sync(request):
             rejected += 1
 
     return JsonResponse({"accepted": accepted, "rejected": rejected, "best": results})
+#Certificate View
+@login_required
+def certificate(request, public_id):
+    cert = get_object_or_404(
+        Certificate, public_id=public_id, enrollment__user=request.user
+    )
+    qr_uri, verify_url = verify_qr_data_uri(request, cert.public_id)
+    return render(request, "learning/certificate.html", {
+        "cert": cert,
+        "qr_uri": qr_uri,
+        "verify_url": verify_url,
+    })

@@ -11,15 +11,16 @@
   <div class="nm">{{ cert.enrollment.user.profile.display_name }}</div>
   <p>have successfully completed</p>
   <h2>{{ cert.enrollment.course.title }}</h2>
-  <p>
-    Final score {{ cert.final_score }}% ·
-    Issued {{ cert.issued_at|date:"Y-m-d" }}<br>
-    Certificate ID: {{ cert.public_id }}<br>
-    Verify at: <a href="{% url 'verify_certificate' cert.public_id %}">
-      {{ request.scheme }}://{{ request.get_host }}{% url 'verify_certificate' cert.public_id %}
-    </a>
-  </p>
-  <p>bondU Academy</p>
+    <p>
+      Final score {{ cert.final_score }}% ·
+      Issued {{ cert.issued_at|date:"Y-m-d" }}<br>
+      Certificate ID: {{ cert.public_id }}
+    </p>
+    <p style="margin-top:10px">
+    <img src="{{ qr_uri }}" alt="Verification QR code" width="110" height="110"><br>
+    <small>Scan to verify at <a href="{{ verify_url }}">{{ verify_url }}</a></small>
+    </p>
+    <p>bondU Academy</p>
 </div>
 <p class="np" style="text-align:center">
   <button class="btn" onclick="window.print()">Print / Save as PDF</button>

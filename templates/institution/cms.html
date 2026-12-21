@@ -28,6 +28,7 @@
           </button>
         </form>
         <a class="btn alt" href="{% url 'learning:course' c.slug %}">Preview</a>
+                <a class="btn alt" href="{% url 'learning:course' c.slug %}?kiosk=1">Kiosk</a>
       </td>
     </tr>
   {% endfor %}

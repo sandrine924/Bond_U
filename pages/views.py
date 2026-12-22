@@ -1,8 +1,7 @@
 from django.db.models import Max
 from django.shortcuts import render
-from .models import Statistic, Distribution, ReferralService
 from learning.models import Course
-
+from .models import Statistic, Distribution, Province, District, Sector, ReferralService
 
 def _stats():
     """Return the landing-page statistic cards as a list."""
@@ -67,15 +66,25 @@ def contact(request):
 
 
 def referral(request):
-    districts = (
-        ReferralService.objects.values_list("district", flat=True)
-        .distinct()
-        .order_by("district")
-    )
-    district = request.GET.get("d") or (districts[0] if districts else None)
-    services = ReferralService.objects.filter(district=district) if district else []
+    provinces = Province.objects.all()
+    province_code = request.GET.get("p")
+    if not province_code and provinces:
+        province_code = provinces[0].code
+
+    districts = District.objects.filter(province__code=province_code) if province_code else []
+    district_id = request.GET.get("d")
+    if not district_id and districts:
+        district_id = str(districts[0].pk)
+
+    district = District.objects.filter(pk=district_id).select_related("province").first() if district_id else None
+    sectors = district.sectors.all() if district else []
+    services = ReferralService.objects.filter(district=district).select_related("sector") if district else []
+
     return render(request, "pages/referral.html", {
+        "provinces": provinces,
+        "province_code": province_code,
         "districts": districts,
         "district": district,
+        "sectors": sectors,
         "services": services,
     })

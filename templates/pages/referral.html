@@ -3,26 +3,54 @@
 {% block view %}referral{% endblock %}
 {% block content %}
 <h1>Referral – get help early</h1>
-<p>Choose your district:</p>
+
+<h2>Province</h2>
 <p>
-  {% for d in districts %}
-    <a class="btn chip {% if d != district %}alt{% endif %}"
-       href="{% url 'pages:referral' %}?d={{ d|urlencode }}">{{ d }}</a>
+  {% for p in provinces %}
+    <a class="btn chip {% if p.code != province_code %}alt{% endif %}"
+       href="{% url 'pages:referral' %}?p={{ p.code }}">{{ p.name }}</a>
   {% endfor %}
 </p>
 
-{% if services %}
-  <div class="grid">
-    {% for s in services %}
-      <div class="card">
-        <h3>{{ s.name }}</h3>
-        <p>{{ s.description }}</p>
-        <p><small>{{ s.location }}</small></p>
-      </div>
-    {% endfor %}
-  </div>
-{% else %}
-  <p>No services listed for this district yet.</p>
+<h2>District</h2>
+<p>
+  {% for d in districts %}
+    <a class="btn chip {% if district and d.pk == district.pk %}{% else %}alt{% endif %}"
+       href="{% url 'pages:referral' %}?p={{ province_code }}&d={{ d.pk }}">{{ d.name }}</a>
+  {% endfor %}
+</p>
+
+{% if district %}
+  <h2>{{ district.name }} District</h2>
+  <p style="color:var(--mut)">
+    {{ services|length }} service(s) listed
+    {% if sectors %} · {{ sectors|length }} sectors{% endif %}
+  </p>
+
+  {% if services %}
+    <div class="grid">
+      {% for s in services %}
+        <div class="card">
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.description }}</p>
+          <p><small>{{ s.location }}{% if s.sector %} · Sector: {{ s.sector.name }}{% endif %}</small></p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No referral services listed for {{ district.name }} yet.</p>
+  {% endif %}
+
+  {% if sectors %}
+    <details style="margin-top:16px">
+      <summary>Sectors in {{ district.name }} ({{ sectors|length }})</summary>
+      <p>
+        {% for sec in sectors %}
+          <span class="tag" style="margin:2px">{{ sec.name }}</span>
+        {% endfor %}
+      </p>
+    </details>
+  {% endif %}
 {% endif %}
 
 <p><span class="tag">Demo directory – confirm contacts locally</span></p>

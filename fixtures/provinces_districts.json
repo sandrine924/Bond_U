@@ -1,0 +1,42 @@
+[
+  {"model": "pages.province", "pk": 1, "fields": {"name": "Kigali City", "code": "KIG", "order": 1}},
+  {"model": "pages.province", "pk": 2, "fields": {"name": "Southern Province", "code": "SOU", "order": 2}},
+  {"model": "pages.province", "pk": 3, "fields": {"name": "Eastern Province", "code": "EAS", "order": 3}},
+  {"model": "pages.province", "pk": 4, "fields": {"name": "Northern Province", "code": "NOR", "order": 4}},
+  {"model": "pages.province", "pk": 5, "fields": {"name": "Western Province", "code": "WES", "order": 5}},
+
+  {"model": "pages.district", "pk": 1,  "fields": {"province": 1, "name": "Gasabo",       "code": "KIG-GAS", "order": 1}},
+  {"model": "pages.district", "pk": 2,  "fields": {"province": 1, "name": "Kicukiro",     "code": "KIG-KIC", "order": 2}},
+  {"model": "pages.district", "pk": 3,  "fields": {"province": 1, "name": "Nyarugenge",   "code": "KIG-NYA", "order": 3}},
+
+  {"model": "pages.district", "pk": 4,  "fields": {"province": 2, "name": "Huye",         "code": "SOU-HUY", "order": 1}},
+  {"model": "pages.district", "pk": 5,  "fields": {"province": 2, "name": "Gisagara",     "code": "SOU-GIS", "order": 2}},
+  {"model": "pages.district", "pk": 6,  "fields": {"province": 2, "name": "Nyanza",       "code": "SOU-NYA", "order": 3}},
+  {"model": "pages.district", "pk": 7,  "fields": {"province": 2, "name": "Nyaruguru",    "code": "SOU-NRU", "order": 4}},
+  {"model": "pages.district", "pk": 8,  "fields": {"province": 2, "name": "Ruhango",      "code": "SOU-RUH", "order": 5}},
+  {"model": "pages.district", "pk": 9,  "fields": {"province": 2, "name": "Muhanga",      "code": "SOU-MUH", "order": 6}},
+  {"model": "pages.district", "pk": 10, "fields": {"province": 2, "name": "Kamonyi",      "code": "SOU-KAM", "order": 7}},
+  {"model": "pages.district", "pk": 11, "fields": {"province": 2, "name": "Nyamagabe",    "code": "SOU-NMG", "order": 8}},
+
+  {"model": "pages.district", "pk": 12, "fields": {"province": 3, "name": "Rwamagana",    "code": "EAS-RWA", "order": 1}},
+  {"model": "pages.district", "pk": 13, "fields": {"province": 3, "name": "Nyagatare",    "code": "EAS-NYA", "order": 2}},
+  {"model": "pages.district", "pk": 14, "fields": {"province": 3, "name": "Gatsibo",      "code": "EAS-GAT", "order": 3}},
+  {"model": "pages.district", "pk": 15, "fields": {"province": 3, "name": "Kayonza",      "code": "EAS-KAY", "order": 4}},
+  {"model": "pages.district", "pk": 16, "fields": {"province": 3, "name": "Bugesera",     "code": "EAS-BUG", "order": 5}},
+  {"model": "pages.district", "pk": 17, "fields": {"province": 3, "name": "Ngoma",        "code": "EAS-NGO", "order": 6}},
+  {"model": "pages.district", "pk": 18, "fields": {"province": 3, "name": "Kirehe",       "code": "EAS-KIR", "order": 7}},
+
+  {"model": "pages.district", "pk": 19, "fields": {"province": 4, "name": "Musanze",      "code": "NOR-MUS", "order": 1}},
+  {"model": "pages.district", "pk": 20, "fields": {"province": 4, "name": "Burera",       "code": "NOR-BUR", "order": 2}},
+  {"model": "pages.district", "pk": 21, "fields": {"province": 4, "name": "Gakenke",      "code": "NOR-GAK", "order": 3}},
+  {"model": "pages.district", "pk": 22, "fields": {"province": 4, "name": "Gicumbi",      "code": "NOR-GIC", "order": 4}},
+  {"model": "pages.district", "pk": 23, "fields": {"province": 4, "name": "Rulindo",      "code": "NOR-RUL", "order": 5}},
+
+  {"model": "pages.district", "pk": 24, "fields": {"province": 5, "name": "Karongi",      "code": "WES-KAR", "order": 1}},
+  {"model": "pages.district", "pk": 25, "fields": {"province": 5, "name": "Nyamasheke",   "code": "WES-NYA", "order": 2}},
+  {"model": "pages.district", "pk": 26, "fields": {"province": 5, "name": "Rusizi",       "code": "WES-RUS", "order": 3}},
+  {"model": "pages.district", "pk": 27, "fields": {"province": 5, "name": "Rubavu",       "code": "WES-RUB", "order": 4}},
+  {"model": "pages.district", "pk": 28, "fields": {"province": 5, "name": "Rutsiro",      "code": "WES-RUT", "order": 5}},
+  {"model": "pages.district", "pk": 29, "fields": {"province": 5, "name": "Ngororero",    "code": "WES-NGO", "order": 6}},
+  {"model": "pages.district", "pk": 30, "fields": {"province": 5, "name": "Nyabihu",      "code": "WES-NYAB", "order": 7}}
+]
